@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formas de Pagamento - Snack Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIÁVEIS CSS ===== */
+        :root {
+            --green-primary: #2d8659;
+            --green-secondary: #4caf50;
+            --green-light: #66bb6a;
+            --green-dark: #1b5e20;
+            --green-gradient: linear-gradient(90deg, #2d8659, #4caf50);
+            --green-gradient-vertical: linear-gradient(180deg, #2d8659, #4caf50);
+            --science-pink: #e91e63;
+            --science-orange: #ff9800;
+            --science-yellow: #ffeb3b;
+            --science-white: #ffffff;
+            --science-light-bg: #f8f9fa;
+            --science-dark-bg: #1a1a2e;
+            --science-dark-card: #16213e;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #eee;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        /* ===== TEMA ESCURO ===== */
+        body.dark-theme {
+            --science-light-bg: #0d1b1a;
+            --science-white: #1a2e2a;
+            --science-dark-bg: #0a1412;
+            --science-dark-card: #152420;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --border-color: #2a3d3a;
+        }
+
+        body.dark-theme .header {
+            background-color: var(--science-dark-card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        body.dark-theme .payment-card {
+            background-color: var(--science-dark-card);
+            border-color: var(--border-color);
+        }
+
+        body.dark-theme .payment-card:hover {
+            border-color: var(--green-secondary);
+        }
+
+        body.dark-theme .payment-method-name {
+            color: var(--green-light);
+        }
+
+        body.dark-theme .payment-method-description {
+            color: var(--text-secondary);
+        }
+
+        body.dark-theme .category-btn {
+            border-color: var(--green-secondary);
+            color: var(--green-secondary);
+        }
+
+        body.dark-theme .category-btn.active,
+        body.dark-theme .category-btn:hover {
+            background-color: var(--green-secondary);
+            color: white;
+        }
+
+        body.dark-theme .section-title {
+            color: var(--green-light);
+        }
+
+        body.dark-theme .form-group label {
+            color: var(--text-primary);
+        }
+
+        body.dark-theme .form-control {
+            background-color: var(--science-dark-card);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        body.dark-theme .form-control:focus {
+            border-color: var(--green-secondary);
+        }
+
+        /* ===== ESTILOS GERAIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--science-light-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+            text-align: center;
+            font-family: 'Righteous', cursive;
+            color: var(--green-primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--green-gradient);
+        }
+
+        .btn-primary {
+            background: var(--green-gradient);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: var(--science-white);
+            padding: 15px 0;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--green-primary);
+        }
+
+        .logo h1 {
+            font-family: 'Righteous', cursive;
+            font-size: 1.8rem;
+            background: var(--green-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--green-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+            color: var(--green-secondary);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--green-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(45, 134, 89, 0.1);
+            transform: rotate(180deg);
+            color: var(--green-secondary);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-top: 80px;
+            padding: 20px 0;
+        }
+
+        /* ===== CATEGORIAS ===== */
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .category-btn {
+            background: none;
+            border: 2px solid var(--green-primary);
+            color: var(--green-primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--green-primary);
+            color: white;
+        }
+
+        /* ===== MÉTODOS DE PAGAMENTO ===== */
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .payment-card {
+            background-color: var(--science-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--green-primary);
+        }
+
+        .payment-card.active {
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 2px var(--green-primary);
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--green-primary);
+        }
+
+        .payment-method-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--green-primary);
+            font-weight: 600;
+        }
+
+        .payment-method-description {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .payment-action {
+            margin-top: auto;
+        }
+
+        /* ===== FORMULÁRIOS DE PAGAMENTO ===== */
+        .payment-form-container {
+            background-color: var(--science-white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .payment-form-container.active {
+            display: block;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--green-primary);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--science-white);
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 2px rgba(45, 134, 89, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-secondary {
+            background: none;
+            border: 2px solid var(--green-primary);
+            color: var(--green-primary);
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(45, 134, 89, 0.1);
+        }
+
+        .btn-primary {
+            flex: 1;
+        }
+
+        /* ===== CARTEIRAS DIGITAIS ===== */
+        .wallet-balance {
+            background: var(--green-gradient);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .balance-label {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .wallet-action-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .wallet-action-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== HISTÓRICO DE TRANSAÇÕES ===== */
+        .transactions-history {
+            background-color: var(--science-white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .transactions-list {
+            list-style: none;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(45, 134, 89, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-primary);
+        }
+
+        .transaction-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .transaction-details p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .transaction-amount.positive {
+            color: var(--green-primary);
+        }
+
+        .transaction-amount.negative {
+            color: var(--science-pink);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--green-gradient);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .payment-methods-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .wallet-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .payment-methods-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="logo">
+                <div class="logo-icon">🧪</div>
+                <h1>Snack Science</h1>
+            </div>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Alternar tema">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                <a href="1-b.html" class="btn-primary" style="text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i> Voltar à Loja
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="container">
+            <h2 class="section-title">Formas de Pagamento</h2>
+            
+            <!-- Categorias -->
+            <div class="categories">
+                <button class="category-btn active" data-category="all">Todos</button>
+                <button class="category-btn" data-category="cards">Cartões</button>
+                <button class="category-btn" data-category="digital">Carteiras Digitais</button>
+                <button class="category-btn" data-category="bank">Transferência Bancária</button>
+                <button class="category-btn" data-category="pix">PIX</button>
+            </div>
+
+            <!-- Métodos de Pagamento -->
+            <section class="payment-methods" id="payment-methods">
+                <div class="payment-methods-grid" id="payment-methods-grid">
+                    <!-- Métodos de pagamento serão carregados via JavaScript -->
+                </div>
+            </section>
+
+            <!-- Formulários de Pagamento -->
+            <div class="payment-form-container" id="payment-form-container">
+                <!-- Formulários serão carregados dinamicamente via JavaScript -->
+            </div>
+
+            <!-- Carteira Digital (apenas para métodos digitais) -->
+            <div class="wallet-section" id="wallet-section" style="display: none;">
+                <div class="wallet-balance">
+                    <div class="balance-label">Saldo Disponível</div>
+                    <div class="balance-amount" id="wallet-balance">R$ 0,00</div>
+                    <div class="wallet-actions">
+                        <button class="wallet-action-btn" id="add-funds-btn">
+                            <i class="fas fa-plus"></i> Adicionar Fundos
+                        </button>
+                        <button class="wallet-action-btn" id="withdraw-funds-btn">
+                            <i class="fas fa-minus"></i> Sacar
+                        </button>
+                        <button class="wallet-action-btn" id="transaction-history-btn">
+                            <i class="fas fa-history"></i> Histórico
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Histórico de Transações -->
+                <div class="transactions-history" id="transactions-history" style="display: none;">
+                    <h3 class="form-title">Histórico de Transações</h3>
+                    <ul class="transactions-list" id="transactions-list">
+                        <!-- Transações serão carregadas via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Snack Science</h3>
+                    <p>Fórmulas secretas, sabores inesquecíveis. Mais do que um lanche: uma experiência para o corpo, a mente e o feed.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="1-b.html">Início</a></li>
+                        <li><a href="1-b.html#combos">Combos</a></li>
+                        <li><a href="1-b.html#lanches">Lanches</a></li>
+                        <li><a href="1-b.html#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <p style="margin-top: 15px;">(85) 99887-7665</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 - Snack Science | Fórmulas secretas, sabores inesquecíveis.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados dos métodos de pagamento
+        const paymentMethods = [
+            {
+                id: 1,
+                name: "Cartão de Crédito",
+                description: "Pague em até 12x sem juros",
+                category: "cards",
+                icon: "fa-credit-card",
+                form: "credit-card-form"
+            },
+            {
+                id: 2,
+                name: "Cartão de Débito",
+                description: "Pagamento à vista no débito",
+                category: "cards",
+                icon: "fa-credit-card",
+                form: "debit-card-form"
+            },
+            {
+                id: 3,
+                name: "PIX",
+                description: "Pagamento instantâneo",
+                category: "pix",
+                icon: "fa-qrcode",
+                form: "pix-form"
+            },
+            {
+                id: 4,
+                name: "SnackPay",
+                description: "Carteira digital Snack Science",
+                category: "digital",
+                icon: "fa-wallet",
+                form: "snackpay-form"
+            },
+            {
+                id: 5,
+                name: "PayPal",
+                description: "Pagamento internacional seguro",
+                category: "digital",
+                icon: "fa-paypal",
+                form: "paypal-form"
+            },
+            {
+                id: 6,
+                name: "Transferência Bancária",
+                description: "Pagamento via TED/DOC",
+                category: "bank",
+                icon: "fa-university",
+                form: "bank-transfer-form"
+            },
+            {
+                id: 7,
+                name: "PicPay",
+                description: "Carteira digital brasileira",
+                category: "digital",
+                icon: "fa-mobile-alt",
+                form: "picpay-form"
+            },
+            {
+                id: 8,
+                name: "Mercado Pago",
+                description: "Solução completa de pagamentos",
+                category: "digital",
+                icon: "fa-shopping-bag",
+                form: "mercadopago-form"
+            }
+        ];
+
+        // Estado da aplicação
+        let currentCategory = 'all';
+        let selectedPaymentMethod = null;
+        let walletBalance = 150.75; // Saldo inicial da carteira
+        let transactions = [
+            { id: 1, type: 'deposit', description: 'Recarga de saldo', amount: 100.00, date: '2025-01-15', status: 'completed' },
+            { id: 2, type: 'purchase', description: 'Compra Snack Science', amount: -45.25, date: '2025-01-10', status: 'completed' },
+            { id: 3, type: 'deposit', description: 'Recarga de saldo', amount: 50.00, date: '2025-01-05', status: 'completed' },
+            { id: 4, type: 'purchase', description: 'Compra Snack Science', amount: -35.00, date: '2025-01-02', status: 'completed' },
+            { id: 5, type: 'withdrawal', description: 'Saque para conta bancária', amount: -25.00, date: '2024-12-28', status: 'completed' }
+        ];
+
+        // Elementos do DOM
+        const paymentMethodsGrid = document.getElementById('payment-methods-grid');
+        const paymentFormContainer = document.getElementById('payment-form-container');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const walletSection = document.getElementById('wallet-section');
+        const walletBalanceElement = document.getElementById('wallet-balance');
+        const transactionsHistory = document.getElementById('transactions-history');
+        const transactionsList = document.getElementById('transactions-list');
+        const addFundsBtn = document.getElementById('add-funds-btn');
+        const withdrawFundsBtn = document.getElementById('withdraw-funds-btn');
+        const transactionHistoryBtn = document.getElementById('transaction-history-btn');
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar tema salvo
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+            
+            renderPaymentMethods();
+            setupEventListeners();
+            updateWalletBalance();
+        });
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Tema
+            themeToggle.addEventListener('click', toggleTheme);
+
+            // Categorias
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    filterPaymentMethods(category);
+                    
+                    // Atualizar botões ativos
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Ações da carteira
+            addFundsBtn.addEventListener('click', showAddFundsForm);
+            withdrawFundsBtn.addEventListener('click', showWithdrawFundsForm);
+            transactionHistoryBtn.addEventListener('click', toggleTransactionHistory);
+        }
+
+        // Renderizar métodos de pagamento
+        function renderPaymentMethods() {
+            paymentMethodsGrid.innerHTML = '';
+            
+            const filteredMethods = currentCategory === 'all' 
+                ? paymentMethods 
+                : paymentMethods.filter(method => method.category === currentCategory);
+            
+            filteredMethods.forEach(method => {
+                const paymentCard = document.createElement('div');
+                paymentCard.className = 'payment-card';
+                paymentCard.setAttribute('data-category', method.category);
+                paymentCard.setAttribute('data-id', method.id);
+                
+                if (selectedPaymentMethod === method.id) {
+                    paymentCard.classList.add('active');
+                }
+                
+                paymentCard.innerHTML = `
+                    <div class="payment-icon">
+                        <i class="fas ${method.icon}"></i>
+                    </div>
+                    <h3 class="payment-method-name">${method.name}</h3>
+                    <p class="payment-method-description">${method.description}</p>
+                    <div class="payment-action">
+                        <button class="btn-primary select-payment-btn" data-id="${method.id}">
+                            ${selectedPaymentMethod === method.id ? 'Selecionado' : 'Selecionar'}
+                        </button>
+                    </div>
+                `;
+                
+                paymentMethodsGrid.appendChild(paymentCard);
+            });
+            
+            // Adicionar event listeners aos botões
+            document.querySelectorAll('.select-payment-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const methodId = parseInt(this.getAttribute('data-id'));
+                    selectPaymentMethod(methodId);
+                });
+            });
+        }
+
+        // Filtrar métodos de pagamento por categoria
+        function filterPaymentMethods(category) {
+            currentCategory = category;
+            renderPaymentMethods();
+            
+            // Esconder formulário e seção de carteira quando mudar de categoria
+            paymentFormContainer.classList.remove('active');
+            walletSection.style.display = 'none';
+            selectedPaymentMethod = null;
+        }
+
+        // Selecionar método de pagamento
+        function selectPaymentMethod(methodId) {
+            selectedPaymentMethod = methodId;
+            renderPaymentMethods();
+            
+            const method = paymentMethods.find(m => m.id === methodId);
+            if (method) {
+                renderPaymentForm(method.form);
+                
+                // Mostrar seção de carteira para métodos digitais
+                if (method.category === 'digital') {
+                    walletSection.style.display = 'block';
+                } else {
+                    walletSection.style.display = 'none';
+                }
+            }
+        }
+
+        // Renderizar formulário de pagamento
+        function renderPaymentForm(formType) {
+            paymentFormContainer.innerHTML = '';
+            paymentFormContainer.classList.add('active');
+            
+            let formHTML = '';
+            
+            switch(formType) {
+                case 'credit-card-form':
+                    formHTML = `
+                        <h3 class="form-title">Cartão de Crédito</h3>
+                        <form id="credit-card-form">
+                            <div class="form-group">
+                                <label for="card-number">Número do Cartão</label>
+                                <input type="text" id="card-number" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-expiry">Validade</label>
+                                    <input type="text" id="card-expiry" class="form-control" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="text" id="card-cvv" class="form-control" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-holder">Nome no Cartão</label>
+                                <input type="text" id="card-holder" class="form-control" placeholder="JOÃO DA SILVA">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-installments">Parcelas</label>
+                                <select id="card-installments" class="form-control">
+                                    <option value="1">1x de R$ 87,50 sem juros</option>
+                                    <option value="2">2x de R$ 43,75 sem juros</option>
+                                    <option value="3">3x de R$ 29,17 sem juros</option>
+                                    <option value="4">4x de R$ 21,88 sem juros</option>
+                                    <option value="5">5x de R$ 17,50 sem juros</option>
+                                    <option value="6">6x de R$ 14,58 sem juros</option>
+                                </select>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" id="cancel-payment">Cancelar</button>
+                                <button type="submit" class="btn-primary">Pagar R$ 87,50</button>
+                            </div>
+                        </form>
+                    `;
+                    break;
+                    
+                case 'debit-card-form':
+                    formHTML = `
+                        <h3 class="form-title">Cartão de Débito</h3>
+                        <form id="debit-card-form">
+                            <div class="form-group">
+                                <label for="debit-card-number">Número do Cartão</label>
+                                <input type="text" id="debit-card-number" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-group">
+                                <label for="debit-card-expiry">Validade</label>
+                                <input type="text" id="debit-card-expiry" class="form-control" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="debit-card-cvv">CVV</label>
+                                <input type="text" id="debit-card-cvv" class="form-control" placeholder="123" maxlength="3">
+                            </div>
+                            <div class="form-group">
+                                <label for="debit-card-holder">Nome no Cartão</label>
+                                <input type="text" id="debit-card-holder" class="form-control" placeholder="JOÃO DA SILVA">
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" id="cancel-payment">Cancelar</button>
+                                <button type="submit" class="btn-primary">Pagar R$ 87,50</button>
+                            </div>
+                        </form>
+                    `;
+                    break;
+                    
+                case 'pix-form':
+                    formHTML = `
+                        <h3 class="form-title">PIX</h3>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; display: inline-block;">
+                                <div id="pix-qr-code" style="width: 200px; height: 200px; background: #333; margin: 0 auto 15px;"></div>
+                                <p style="font-size: 0.9rem; color: #666;">Escaneie o QR Code com seu app bancário</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pix-key">Chave PIX Copia e Cola</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="pix-key" class="form-control" value="00020126580014br.gov.bcb.pix0136aae6e21a-8c15-4e43-8265-41768a489fad520400005303986540587.505802BR5909SnackScience6008Fortaleza62070503***6304E2CA" readonly>
+                                <button type="button" class="btn-primary" id="copy-pix-key" style="white-space: nowrap;">
+                                    <i class="fas fa-copy"></i> Copiar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancel-payment">Cancelar</button>
+                            <button type="button" class="btn-primary" id="confirm-pix-payment">Já efetuei o PIX</button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'snackpay-form':
+                    formHTML = `
+                        <h3 class="form-title">SnackPay</h3>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="font-size: 1.2rem; margin-bottom: 10px;">Saldo disponível: <strong>R$ ${walletBalance.toFixed(2)}</strong></div>
+                            <div style="font-size: 1rem; margin-bottom: 15px;">Valor do pedido: <strong>R$ 87,50</strong></div>
+                            ${walletBalance >= 87.50 
+                                ? '<div style="color: var(--green-primary); font-weight: 600;">Saldo suficiente para o pagamento</div>' 
+                                : '<div style="color: var(--science-pink); font-weight: 600;">Saldo insuficiente. Adicione fundos para continuar.</div>'
+                            }
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancel-payment">Cancelar</button>
+                            <button type="button" class="btn-primary" id="confirm-snackpay-payment" ${walletBalance < 87.50 ? 'disabled' : ''}>
+                                Pagar com SnackPay
+                            </button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'paypal-form':
+                    formHTML = `
+                        <h3 class="form-title">PayPal</h3>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px;">
+                                <i class="fab fa-paypal" style="font-size: 3rem; color: #003087; margin-bottom: 15px;"></i>
+                                <p style="font-size: 0.9rem; color: #666;">Você será redirecionado para o PayPal para concluir o pagamento</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="paypal-email">E-mail do PayPal</label>
+                            <input type="email" id="paypal-email" class="form-control" placeholder="seu@email.com">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancel-payment">Cancelar</button>
+                            <button type="button" class="btn-primary" id="redirect-paypal">Ir para PayPal</button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'bank-transfer-form':
+                    formHTML = `
+                        <h3 class="form-title">Transferência Bancária</h3>
+                        <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                            <h4 style="margin-bottom: 15px; color: var(--green-primary);">Dados para Transferência</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-bottom: 10px;">
+                                <div style="font-weight: 600;">Banco:</div>
+                                <div>Snack Science Bank (077)</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-bottom: 10px;">
+                                <div style="font-weight: 600;">Agência:</div>
+                                <div>0001</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-bottom: 10px;">
+                                <div style="font-weight: 600;">Conta:</div>
+                                <div>12345-6</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-bottom: 10px;">
+                                <div style="font-weight: 600;">CNPJ:</div>
+                                <div>12.345.678/0001-90</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px;">
+                                <div style="font-weight: 600;">Valor:</div>
+                                <div>R$ 87,50</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="transfer-proof">Comprovante de Transferência</label>
+                            <input type="file" id="transfer-proof" class="form-control" accept="image/*,.pdf">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancel-payment">Cancelar</button>
+                            <button type="button" class="btn-primary" id="confirm-transfer">Enviar Comprovante</button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'picpay-form':
+                    formHTML = `
+                        <h3 class="form-title">PicPay</h3>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px;">
+                                <div style="width: 80px; height: 80px; background: #11C76F; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                                    <i class="fas fa-mobile-alt" style="font-size: 2rem; color: white;"></i>
+                                </div>
+                                <p style="font-size: 0.9rem; color: #666;">Você será redirecionado para o PicPay para concluir o pagamento</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="picpay-phone">Telefone cadastrado no PicPay</label>
+                            <input type="tel" id="picpay-phone" class="form-control" placeholder="(85) 99887-7665">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancel-payment">Cancelar</button>
+                            <button type="button" class="btn-primary" id="redirect-picpay">Ir para PicPay</button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'mercadopago-form':
+                    formHTML = `
+                        <h3 class="form-title">Mercado Pago</h3>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px;">
+                                <i class="fas fa-shopping-bag" style="font-size: 3rem; color: #009EE3; margin-bottom: 15px;"></i>
+                                <p style="font-size: 0.9rem; color: #666;">Você será redirecionado para o Mercado Pago para concluir o pagamento</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="mercadopago-email">E-mail do Mercado Pago</label>
+                            <input type="email" id="mercadopago-email" class="form-control" placeholder="seu@email.com">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancel-payment">Cancelar</button>
+                            <button type="button" class="btn-primary" id="redirect-mercadopago">Ir para Mercado Pago</button>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            paymentFormContainer.innerHTML = formHTML;
+            
+            // Adicionar event listeners específicos para cada formulário
+            setupFormEventListeners(formType);
+        }
+
+        // Configurar event listeners para formulários
+        function setupFormEventListeners(formType) {
+            // Botão cancelar (comum a todos os formulários)
+            const cancelBtn = document.getElementById('cancel-payment');
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', function() {
+                    paymentFormContainer.classList.remove('active');
+                    selectedPaymentMethod = null;
+                    renderPaymentMethods();
+                });
+            }
+            
+            // Event listeners específicos para cada tipo de formulário
+            switch(formType) {
+                case 'credit-card-form':
+                case 'debit-card-form':
+                    const form = document.getElementById(`${formType}`);
+                    if (form) {
+                        form.addEventListener('submit', function(e) {
+                            e.preventDefault();
+                            processPayment();
+                        });
+                    }
+                    break;
+                    
+                case 'pix-form':
+                    const copyPixBtn = document.getElementById('copy-pix-key');
+                    if (copyPixBtn) {
+                        copyPixBtn.addEventListener('click', function() {
+                            const pixKey = document.getElementById('pix-key');
+                            pixKey.select();
+                            document.execCommand('copy');
+                            alert('Chave PIX copiada para a área de transferência!');
+                        });
+                    }
+                    
+                    const confirmPixBtn = document.getElementById('confirm-pix-payment');
+                    if (confirmPixBtn) {
+                        confirmPixBtn.addEventListener('click', function() {
+                            processPayment();
+                        });
+                    }
+                    break;
+                    
+                case 'snackpay-form':
+                    const confirmSnackPayBtn = document.getElementById('confirm-snackpay-payment');
+                    if (confirmSnackPayBtn) {
+                        confirmSnackPayBtn.addEventListener('click', function() {
+                            processPayment();
+                        });
+                    }
+                    break;
+                    
+                case 'paypal-form':
+                    const redirectPayPalBtn = document.getElementById('redirect-paypal');
+                    if (redirectPayPalBtn) {
+                        redirectPayPalBtn.addEventListener('click', function() {
+                            alert('Redirecionando para o PayPal...');
+                            // Em uma aplicação real, aqui seria o redirecionamento
+                            setTimeout(() => {
+                                processPayment();
+                            }, 2000);
+                        });
+                    }
+                    break;
+                    
+                case 'bank-transfer-form':
+                    const confirmTransferBtn = document.getElementById('confirm-transfer');
+                    if (confirmTransferBtn) {
+                        confirmTransferBtn.addEventListener('click', function() {
+                            const fileInput = document.getElementById('transfer-proof');
+                            if (!fileInput.files.length) {
+                                alert('Por favor, anexe o comprovante de transferência.');
+                                return;
+                            }
+                            processPayment();
+                        });
+                    }
+                    break;
+                    
+                case 'picpay-form':
+                    const redirectPicPayBtn = document.getElementById('redirect-picpay');
+                    if (redirectPicPayBtn) {
+                        redirectPicPayBtn.addEventListener('click', function() {
+                            alert('Redirecionando para o PicPay...');
+                            // Em uma aplicação real, aqui seria o redirecionamento
+                            setTimeout(() => {
+                                processPayment();
+                            }, 2000);
+                        });
+                    }
+                    break;
+                    
+                case 'mercadopago-form':
+                    const redirectMercadoPagoBtn = document.getElementById('redirect-mercadopago');
+                    if (redirectMercadoPagoBtn) {
+                        redirectMercadoPagoBtn.addEventListener('click', function() {
+                            alert('Redirecionando para o Mercado Pago...');
+                            // Em uma aplicação real, aqui seria o redirecionamento
+                            setTimeout(() => {
+                                processPayment();
+                            }, 2000);
+                        });
+                    }
+                    break;
+            }
+        }
+
+        // Processar pagamento
+        function processPayment() {
+            const method = paymentMethods.find(m => m.id === selectedPaymentMethod);
+            
+            // Simulação de processamento
+            alert(`Pagamento de R$ 87,50 processado com sucesso via ${method.name}!`);
+            
+            // Se for pagamento com SnackPay, atualizar saldo
+            if (method.name === 'SnackPay') {
+                walletBalance -= 87.50;
+                updateWalletBalance();
+                
+                // Adicionar transação
+                transactions.unshift({
+                    id: transactions.length + 1,
+                    type: 'purchase',
+                    description: 'Compra Snack Science',
+                    amount: -87.50,
+                    date: new Date().toISOString().split('T')[0],
+                    status: 'completed'
+                });
+                
+                renderTransactions();
+            }
+            
+            // Limpar seleção
+            paymentFormContainer.classList.remove('active');
+            selectedPaymentMethod = null;
+            renderPaymentMethods();
+        }
+
+        // Atualizar saldo da carteira
+        function updateWalletBalance() {
+            walletBalanceElement.textContent = `R$ ${walletBalance.toFixed(2)}`;
+        }
+
+        // Mostrar formulário de adicionar fundos
+        function showAddFundsForm() {
+            const amount = prompt('Quanto você deseja adicionar à sua carteira?', '50.00');
+            if (amount && !isNaN(parseFloat(amount))) {
+                const value = parseFloat(amount);
+                walletBalance += value;
+                updateWalletBalance();
+                
+                // Adicionar transação
+                transactions.unshift({
+                    id: transactions.length + 1,
+                    type: 'deposit',
+                    description: 'Recarga de saldo',
+                    amount: value,
+                    date: new Date().toISOString().split('T')[0],
+                    status: 'completed'
+                });
+                
+                renderTransactions();
+                alert(`R$ ${value.toFixed(2)} adicionados à sua carteira com sucesso!`);
+            }
+        }
+
+        // Mostrar formulário de saque
+        function showWithdrawFundsForm() {
+            if (walletBalance <= 0) {
+                alert('Saldo insuficiente para saque.');
+                return;
+            }
+            
+            const amount = prompt(`Quanto você deseja sacar? (Saldo disponível: R$ ${walletBalance.toFixed(2)})`, '20.00');
+            if (amount && !isNaN(parseFloat(amount))) {
+                const value = parseFloat(amount);
+                
+                if (value > walletBalance) {
+                    alert('Saldo insuficiente para este saque.');
+                    return;
+                }
+                
+                walletBalance -= value;
+                updateWalletBalance();
+                
+                // Adicionar transação
+                transactions.unshift({
+                    id: transactions.length + 1,
+                    type: 'withdrawal',
+                    description: 'Saque para conta bancária',
+                    amount: -value,
+                    date: new Date().toISOString().split('T')[0],
+                    status: 'completed'
+                });
+                
+                renderTransactions();
+                alert(`Saque de R$ ${value.toFixed(2)} processado com sucesso!`);
+            }
+        }
+
+        // Alternar histórico de transações
+        function toggleTransactionHistory() {
+            if (transactionsHistory.style.display === 'none') {
+                transactionsHistory.style.display = 'block';
+                renderTransactions();
+            } else {
+                transactionsHistory.style.display = 'none';
+            }
+        }
+
+        // Renderizar transações
+        function renderTransactions() {
+            transactionsList.innerHTML = '';
+            
+            if (transactions.length === 0) {
+                transactionsList.innerHTML = '<li style="text-align: center; padding: 20px; color: #666;">Nenhuma transação encontrada.</li>';
+                return;
+            }
+            
+            transactions.forEach(transaction => {
+                const transactionItem = document.createElement('li');
+                transactionItem.className = 'transaction-item';
+                
+                let icon = '';
+                let typeText = '';
+                
+                switch(transaction.type) {
+                    case 'deposit':
+                        icon = 'fa-arrow-down';
+                        typeText = 'Entrada';
+                        break;
+                    case 'withdrawal':
+                        icon = 'fa-arrow-up';
+                        typeText = 'Saída';
+                        break;
+                    case 'purchase':
+                        icon = 'fa-shopping-cart';
+                        typeText = 'Compra';
+                        break;
+                }
+                
+                transactionItem.innerHTML = `
+                    <div class="transaction-info">
+                        <div class="transaction-icon">
+                            <i class="fas ${icon}"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>${transaction.description}</h4>
+                            <p>${transaction.date} • ${typeText}</p>
+                        </div>
+                    </div>
+                    <div class="transaction-amount ${transaction.amount > 0 ? 'positive' : 'negative'}">
+                        ${transaction.amount > 0 ? '+' : ''}R$ ${Math.abs(transaction.amount).toFixed(2)}
+                    </div>
+                `;
+                
+                transactionsList.appendChild(transactionItem);
+            });
+        }
+
+        // Alternar tema
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+    </script>
+</body>
+</html>
